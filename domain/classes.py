@@ -45,7 +45,11 @@ class Cleric(Character):
         super().attack(target)
         self.heal(self.attack_power // 2)
 
-    def healing_touch(self, target: Character) -> None:
+    def special_ability(self, target: Character) -> None:
+        """
+        Sacrifice 3 HP to restore 6 HP to the target character.
+        Requires at least 3 HP to activate.
+        """
         cost = 3
         if self.health < cost:
             print(f"not enough health to heal others")

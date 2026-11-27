@@ -1,4 +1,6 @@
-class Character:
+from abc import ABC, abstractmethod
+
+class Character(ABC):
     def __init__(self, name: str, health: int, attack_power: int) -> None:
         self.name = name
         self.__max_health = max(0, health)
@@ -31,3 +33,9 @@ class Character:
         if amount < 0:
             raise ValueError("Heal amount can't be less than 0")
         self._health = min(self._health + amount, self.__max_health)
+
+    @abstractmethod
+    def special_ability(self, target:"Character") -> None:
+        """Every concrete Character MUST define its own special move."""
+        pass
+
