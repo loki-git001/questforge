@@ -37,7 +37,7 @@ class Armour(Item):
         self.name = name
         self.defense = self.ARMOUR_DEFENSE[name]
 
-    def apply(self, character: Character) -> str:
+    def apply(self, character: "Character") -> str:
         character.increase_defense(self.defense)
 
         return f"{character.name} equips {self.name} armour " f"(+{self.defense} DEF)"

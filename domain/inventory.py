@@ -1,4 +1,8 @@
-from .character import Character
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .character import Character
+
 
 class Inventory:
     def __init__(self):
